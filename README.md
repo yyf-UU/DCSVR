@@ -8,7 +8,8 @@ MATLAB implementation of DCSVR for tracking motor unit discharge timings across 
 - `make_day1_rate_band_v2.m`: constructs and optionally plots the discharge-rate constraint band.
 - `Recruit_Threshold.m`: estimates recruitment threshold and timing for force-based alignment.
 - `example_DCSVR.m`: reproducible experimental single-motor-unit demonstration.
-- `Common_MU_example.mat`: one real reference and target MU from Day 2, together with its preprocessed target-region sEMG, synchronized force trajectories and MVC values.
+- `Common_MU_example.mat`: one real reference and target MU from Day 2, synchronized force trajectories and MVC values.
+- `sEMG_part1.mat`, `sEMG_part2.mat`: two consecutive sections of the same preprocessed target-region sEMG. The example concatenates them without loss or change of numeric precision; the split keeps each file below GitHub's browser upload limit.
 - `Results_example.mat`: corresponding original DCSVR result from the stored Day 2 results.
 - `helpers/`: eleven MATLAB helper functions required by DCSVR, including signal extension, initialization, spike extraction, quality metrics, and evaluation.
 
@@ -73,8 +74,3 @@ Band = make_day1_rate_band_v2(day1MU.MUPulses{1}, ...
 
 The original DCSVR reconstruction and DP routines are retained. The release copy of the main function adds an optional-reference check and skips evaluation when the target offline MUST is absent or empty. Tracking itself is unchanged. The experimental example was tested with MATLAB R2022b after restoring the default MATLAB path, using only the bundled helper functions and installed MATLAB toolboxes. The recovered 199 discharge indices exactly matched the stored DCSVR result.
 
-If you use this implementation, please cite the associated DCSVR paper. Full manuscript citation (authors, title, venue, year and DOI) should be inserted here by the authors before publication.
-
-## License
-
-No license is assigned in this release draft. The code authors must confirm redistribution permission, the repository license, and any external dependency licensing before making the repository public. The example includes a limited subset of real participant-derived recordings; public redistribution requires confirmation of the relevant ethics/consent and institutional data-sharing permissions. Removing identifiers alone does not establish that permission.
